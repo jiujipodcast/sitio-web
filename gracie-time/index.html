@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gracie Time</title>
+<meta name="description" content="Temporizador por intervalos para entrenar jiu-jitsu: 3 x 1, 5 x 1, 3 continuos y tus propios intervalos.">
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gracie Time">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- Lista de intervalos -->
+<main id="inicio" class="vista">
+  <h1>GRACIE TIME</h1>
+  <p class="subtitulo">Temporizador por intervalos</p>
+
+  <h2>Modos</h2>
+  <div id="lista-modos"></div>
+
+  <h2>Mis intervalos</h2>
+  <div id="lista-propios"></div>
+  <button class="boton secundario" id="crear" type="button">+ Crear intervalo</button>
+
+  <details class="ayuda">
+    <summary>Cómo sonar bien en el iPhone</summary>
+    <ul>
+      <li>Deja esta página abierta: la pantalla no se apaga mientras el temporizador corre.</li>
+      <li>Apaga el interruptor de silencio del iPhone y sube el volumen. Con el silencio activado la campana no se escucha.</li>
+      <li>Si bloqueas el teléfono o cambias de app, la página se detiene y no suena. Al volver, el tiempo sigue correcto.</li>
+      <li>La música de Spotify sigue sonando junto con la campana.</li>
+      <li>Para tenerla como app: en Safari toca Compartir y luego "Agregar a pantalla de inicio".</li>
+    </ul>
+  </details>
+</main>
+
+<!-- Editor -->
+<main id="editor" class="vista" hidden>
+  <h1 id="editor-titulo">Nuevo intervalo</h1>
+  <form id="formulario" novalidate>
+    <label class="etiqueta" for="nombre">Nombre</label>
+    <input id="nombre" class="entrada" maxlength="30" placeholder="Ej.: Sparring 4 x 1" autocomplete="off">
+
+    <p class="etiqueta verde">Trabajo</p>
+    <div class="fila">
+      <label class="caja"><input id="t-min" inputmode="numeric" pattern="[0-9]*" maxlength="3"><span>min</span></label>
+      <label class="caja"><input id="t-seg" inputmode="numeric" pattern="[0-9]*" maxlength="3"><span>seg</span></label>
+    </div>
+
+    <label class="interruptor"><span>Sin descanso (continuo)</span><input id="continuo" type="checkbox"></label>
+
+    <div id="bloque-descanso">
+      <p class="etiqueta rosa">Descanso</p>
+      <div class="fila">
+        <label class="caja"><input id="d-min" inputmode="numeric" pattern="[0-9]*" maxlength="3"><span>min</span></label>
+        <label class="caja"><input id="d-seg" inputmode="numeric" pattern="[0-9]*" maxlength="3"><span>seg</span></label>
+      </div>
+    </div>
+
+    <p id="error" class="error" role="alert"></p>
+    <button class="boton principal grande" type="submit">Guardar</button>
+    <button class="boton secundario" id="cancelar" type="button">Cancelar</button>
+    <button class="boton peligro" id="borrar" type="button">Borrar intervalo</button>
+  </form>
+</main>
+
+<!-- Temporizador -->
+<main id="reloj" class="vista" hidden>
+  <header class="encabezado">
+    <button id="volver" class="volver" type="button">‹ Intervalos</button>
+    <span id="reloj-nombre" class="reloj-nombre"></span>
+  </header>
+  <section class="centro">
+    <p id="fase" class="fase">LISTO</p>
+    <p id="tiempo" class="tiempo" aria-live="off">3:00</p>
+    <p id="ronda" class="ronda">Ronda 1</p>
+  </section>
+  <p id="aviso" class="aviso" hidden></p>
+  <footer class="botones">
+    <button id="iniciar" class="boton translucido grande ancho" type="button">INICIAR</button>
+    <button id="reiniciar" class="boton translucido grande" type="button" disabled>REINICIAR</button>
+    <button id="saltar" class="boton translucido grande" type="button" disabled>SALTAR</button>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

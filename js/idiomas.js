@@ -12,6 +12,7 @@ export const EN = {
   "Escúchalo en Spotify": "Listen on Spotify",
   "Míralo en YouTube": "Watch on YouTube",
   "baja al tatami ↓": "step onto the mat ↓",
+  "Gracie Time: temporizador para entrenar": "Gracie Time: training interval timer",
 
   "el podcast": "the podcast",
   "Una conversación relajada, grabada en el tatami y con kimono. Sin cambios de ropa ni transiciones: nos sentamos a hablar de lo que pasa fuera del tatami.":
@@ -106,7 +107,7 @@ export const MENSAJES = {
   },
 };
 
-const SELECTOR = ".saltar, #menu a, .menu-btn .txt, .acciones a, .bajar, main h2, main h3, main p, main label, main option, .formatos strong, .formatos span, main .btn, .fachada-titulo, .pendiente, .gracie p, .logo-gracie, .legal";
+const SELECTOR = ".saltar, #menu a, .menu-btn .txt, .acciones a, .enlace-timer, .bajar, main h2, main h3, main p, main label, main option, .formatos strong, .formatos span, main .btn, .fachada-titulo, .pendiente, .gracie p, .logo-gracie, .legal";
 const limpio = t => t.replace(/\s+/g, " ").trim();
 let guardados = null;
 
