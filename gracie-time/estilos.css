@@ -127,8 +127,26 @@ h2 { color: var(--suave); font-size: 14px; text-transform: uppercase; letter-spa
 .botones .boton { flex: 1; font-size: clamp(15px, 4.4vw, 22px); padding: 0 8px; }
 .botones .ancho { flex: 1.4; }
 
-@media (orientation: landscape) and (max-height: 500px) {
-  .fase { font-size: 26px; }
-  .ronda { font-size: 22px; }
-  .grande { min-height: 58px; }
+/* Celular en horizontal: botones en columna a la derecha y fase + ronda en una sola línea,
+   para que los números usen casi todo el alto. */
+@media (orientation: landscape) and (max-height: 540px) {
+  #reloj {
+    display: grid;
+    grid-template-columns: 1fr clamp(120px, 19vw, 170px);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 14px;
+    padding-top: calc(env(safe-area-inset-top) + 4px);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  }
+  .encabezado { grid-column: 1 / -1; }
+  .volver { padding: 4px 0; font-size: 16px; }
+  .reloj-nombre { font-size: 18px; }
+  .centro { grid-column: 1; grid-row: 2; flex-flow: row wrap; align-content: center; justify-content: center; column-gap: 28px; }
+  .fase { font-size: 24px; order: 1; }
+  .ronda { font-size: 24px; order: 2; }
+  .tiempo { order: 3; flex-basis: 100%; }
+  .aviso { grid-column: 1; grid-row: 3; margin: 6px 0 0; }
+  .botones { grid-column: 2; grid-row: 2 / 4; flex-direction: column; justify-content: center; gap: 8px; }
+  .botones .boton, .botones .ancho { flex: 0 0 auto; min-height: 0; height: clamp(48px, 20vh, 76px); font-size: clamp(14px, 3.6vh, 19px); }
+  .botones .ancho { height: clamp(56px, 26vh, 96px); }
 }

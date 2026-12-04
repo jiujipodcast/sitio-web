@@ -1,6 +1,6 @@
 /* Guarda Gracie Time en el teléfono para que abra sin internet.
    Si cambias algún archivo, sube el número de VERSION. */
-var VERSION = 'gracie-time-v1';
+var VERSION = 'gracie-time-v2';
 var ARCHIVOS = [
   './', 'index.html', 'estilos.css', 'app.js', 'manifest.webmanifest',
   'sonidos/campana.wav', 'sonidos/campana-doble.wav', 'sonidos/bip.wav',

@@ -198,10 +198,13 @@
 
   function ajustarTamano(texto) {
     // Números lo más grandes posible: casi todo el ancho sin pasarse del alto.
-    var el = $('tiempo'), centro = el.parentNode;
+    var el = $('tiempo'), centro = el.parentNode, fase = $('fase'), ronda = $('ronda');
     var digitos = texto.replace(/\D/g, '').length, dosPuntos = texto.length - digitos;
     var ancho = centro.clientWidth * 0.96 / (digitos * 0.6 + dosPuntos * 0.3);
-    var alto = (centro.clientHeight - 110) / 1.05;
+    // En horizontal fase y ronda van en la misma línea: solo se descuenta una.
+    var mismaLinea = fase.offsetTop === ronda.offsetTop;
+    var textos = mismaLinea ? Math.max(fase.offsetHeight, ronda.offsetHeight) : fase.offsetHeight + ronda.offsetHeight;
+    var alto = (centro.clientHeight - textos - 8) / 1.04;
     el.style.fontSize = Math.max(40, Math.min(ancho, alto)) + 'px';
   }
 
