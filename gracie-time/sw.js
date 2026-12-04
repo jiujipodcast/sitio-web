@@ -1,11 +1,11 @@
 /* Guarda Gracie Time en el teléfono para que abra sin internet.
    Si cambias algún archivo, sube el número de VERSION. */
-var VERSION = 'gracie-time-v3';
+var VERSION = 'gracie-time-v4';
 var ARCHIVOS = [
   './', 'index.html', 'estilos.css', 'app.js', 'manifest.webmanifest',
   'sonidos/campana.wav', 'sonidos/campana-doble.wav', 'sonidos/bip.wav',
   'img/apple-touch-icon.png', 'img/icono-192.png', 'img/favicon-32.png',
-  '../fuentes/archivo-black.woff2', '../fuentes/poppins-extrabold.woff2'
+  '../fuentes/archivo-black.woff2', '../fuentes/poppins-extrabold.woff2', '../img/gracie-colombia.png'
 ];
 
 self.addEventListener('install', function (e) {

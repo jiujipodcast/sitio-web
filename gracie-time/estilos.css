@@ -123,7 +123,9 @@ h2 { color: var(--suave); font-size: 14px; text-transform: uppercase; letter-spa
 }
 .ronda { font-size: clamp(22px, 6vw, 32px); font-weight: 800; margin: 0; opacity: .9; }
 .aviso { text-align: center; font-weight: 600; margin: 0 0 10px; background: rgba(0,0,0,.3); border-radius: 10px; padding: 8px; }
-.botones { display: flex; gap: 10px; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; }
+/* Logo de Gracie Colombia: en vertical, fila propia encima de los botones (usa el espacio libre bajo los números). */
+.logo-timer { flex: 0 0 100%; height: clamp(90px, 19vh, 180px); width: auto; object-fit: contain; margin-bottom: 4px; filter: drop-shadow(0 3px 10px rgba(0,0,0,.25)); }
 .botones .boton { flex: 1; font-size: clamp(15px, 4.4vw, 22px); padding: 0 8px; }
 .botones .ancho { flex: 1.4; }
 
@@ -146,7 +148,9 @@ h2 { color: var(--suave); font-size: 14px; text-transform: uppercase; letter-spa
   .ronda { font-size: 24px; order: 2; }
   .tiempo { order: 3; flex-basis: 100%; }
   .aviso { grid-column: 1; grid-row: 3; margin: 6px 0 0; }
-  .botones { grid-column: 2; grid-row: 2 / 4; flex-direction: column; justify-content: center; gap: 8px; }
-  .botones .boton, .botones .ancho { flex: 0 0 auto; min-height: 0; height: clamp(48px, 20vh, 76px); font-size: clamp(14px, 3.6vh, 19px); }
-  .botones .ancho { height: clamp(56px, 26vh, 96px); }
+  .botones { grid-column: 2; grid-row: 2 / 4; flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 8px; min-height: 0; }
+  .botones .boton, .botones .ancho { flex: 0 0 auto; min-height: 0; height: clamp(44px, 17vh, 70px); font-size: clamp(14px, 3.6vh, 19px); }
+  .botones .ancho { height: clamp(52px, 22vh, 88px); }
+  /* En horizontal el logo va arriba de la columna de botones y toma el alto que sobre. */
+  .logo-timer { flex: 1 1 auto; min-height: 0; height: auto; max-height: 150px; width: 100%; margin: 0; }
 }
